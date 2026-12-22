@@ -96,7 +96,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
 .loti-comment{background:#fff;border:2.5px solid var(--accent2);border-radius:16px;padding:10px 12px;font-weight:700;font-size:14.5px;text-align:center;margin-top:10px}
 select.day-select{font-size:17px;font-weight:800;text-align:center;padding:11px}
 /* floating Lotty (no frame, gallery style) */
-#lotiFloat{position:fixed;right:10px;bottom:14px;width:118px;z-index:60;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#lotiFloat{position:fixed;right:8px;bottom:12px;width:98px;z-index:60;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #lotiFloat img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 8px 10px #e6498040);animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #lotiFloat.tapped img{animation:tapbounce .55s ease}
@@ -109,7 +109,7 @@ select.day-select{font-size:17px;font-weight:800;text-align:center;padding:11px}
 @keyframes stretch{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-7deg) scale(1.03,1.05)}60%{transform:rotate(7deg) scale(1.03,1.05)}}
 #lotiFloat.rare img{animation:rarejump 1.7s ease}
 @keyframes rarejump{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(-58px) rotate(-5deg) scaleX(.94)}35%{transform:translateY(-72px) rotate(5deg) scaleX(1.07)}50%{transform:translateY(-58px) rotate(-5deg) scaleX(.94)}65%{transform:translateY(-70px) rotate(5deg) scaleX(1.07)}82%{transform:translateY(-8px)}100%{transform:translateY(0)}}
-#lotiBubbleFloat{position:fixed;right:16px;bottom:142px;max-width:230px;background:#fff;border:2.5px solid var(--accent2);border-radius:16px;padding:9px 11px;font-size:13.5px;font-weight:700;z-index:61;box-shadow:0 6px 16px #0002;text-align:center}
+#lotiBubbleFloat{position:fixed;right:12px;bottom:118px;max-width:200px;background:#fff;border:2.5px solid var(--accent2);border-radius:16px;padding:9px 11px;font-size:13.5px;font-weight:700;z-index:61;box-shadow:0 6px 16px #0002;text-align:center}
 #lotiBubbleFloat:after{content:"";position:absolute;bottom:-10px;right:44px;border:5px solid transparent;border-top:7px solid var(--accent2)}
 .saved-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:#5b3a44;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;transition:transform .35s;z-index:70;box-shadow:0 6px 16px #0004;max-width:92vw;text-align:center}
 .saved-toast.show{transform:translateX(-50%) translateY(0)}
@@ -120,6 +120,12 @@ select.day-select{font-size:17px;font-weight:800;text-align:center;padding:11px}
 .btn-print{background:var(--accent);color:#fff}
 .btn-reset{background:#fff;color:#c2255c;border:2.5px solid #ffd3e4 !important}
 .note{font-size:12px;color:#9a6a78;text-align:center;line-height:1.7;margin:10px 0 0}
+
+.day-block{margin-bottom:18px}
+.day-block .day-head{display:flex;align-items:center;gap:10px;margin:16px 2px 10px}
+.day-block .day-head .dt{font-size:21px;font-weight:800}
+.day-block .day-head input[type=date]{width:auto;flex:1;padding:7px 8px;font-size:14px}
+.day-block .btn-judge{margin-top:2px}
 @media print{#lotiFloat,#lotiBubbleFloat,.saved-toast,#floatShapes,.back-btn,.add-item,.item .del,.btn-judge,.actions{display:none !important}body{background:#fff !important}.view{display:block !important}}
 </style>
 </head>
@@ -128,7 +134,7 @@ select.day-select{font-size:17px;font-weight:800;text-align:center;padding:11px}
 <div class="wrap">
 
   <!-- ===== ホーム画面 ===== -->
-  <section class="view on" id="viewHome">
+  <div id="pageTop">
     <div class="pop-card">
       <h1><span id="titleName">わたし</span>の<br>3日間 食事記録表 ♡</h1>
       <p class="sub">書くだけで、自分の食事が見えてくるよ</p>
@@ -172,44 +178,25 @@ select.day-select{font-size:17px;font-weight:800;text-align:center;padding:11px}
       <button type="button" class="big-btn" id="btnGoCompare">📊 食事比較ボタン（グラフで比べる）</button>
     </div>
 
+  </div>
+
+  <div id="allDays"></div>
+
+  <section class="pop-card" id="compareCard">
+    <div class="screen-title" style="text-align:center">📊 食事比較グラフ</div>
+    <div class="inline2">
+      <div><label class="flabel">何日目と</label><select class="day-select" id="cmpA"></select></div>
+      <div><label class="flabel">何日目を比べる？</label><select class="day-select" id="cmpB"></select></div>
+    </div>
+    <div id="cmpResult" style="margin-top:12px"></div>
+  </section>
+
     <div class="actions">
       <button type="button" class="btn-print" id="btnPrint">🖨 印刷・PDF</button>
       <button type="button" class="btn-reset" id="btnReset">全部消して最初から</button>
     </div>
     <p class="note">入力は自動保存されて、このスマホの中にだけ残ります（他の人には送られません）。<br>訂正もいつでもできます♡ iPhoneでもAndroidでも使えます。</p>
-  </section>
 
-  <!-- ===== 1日分の入力画面 ===== -->
-  <section class="view" id="viewDay">
-    <div class="screen-head">
-      <button type="button" class="back-btn" data-back>⬅ 戻る</button>
-      <span class="screen-title" id="dayTitle">1日目</span>
-      <input type="date" id="dayDate" style="width:auto;flex:1;padding:7px 8px;font-size:14px">
-    </div>
-    <div id="mealSecs"></div>
-    <button type="button" class="btn-judge" id="btnJudge">🍽 食事判定ボタン（色分けする）</button>
-    <div class="pop-card" style="margin-top:12px">
-      <div class="bar-block" id="dayBarBlock"></div>
-      <button type="button" class="back-btn" data-back style="width:100%;margin-top:6px">⬅ 最初の画面に戻る</button>
-      <p class="note">下までスクロールしたここからでも戻れるよ♡ 入力は自動保存されてます。</p>
-    </div>
-  </section>
-
-  <!-- ===== 比較画面 ===== -->
-  <section class="view" id="viewCompare">
-    <div class="screen-head">
-      <button type="button" class="back-btn" data-back>⬅ 戻る</button>
-      <span class="screen-title">📊 食事比較グラフ</span>
-    </div>
-    <div class="pop-card">
-      <div class="inline2">
-        <div><label class="flabel">何日目と</label><select class="day-select" id="cmpA"></select></div>
-        <div><label class="flabel">何日目を比べる？</label><select class="day-select" id="cmpB"></select></div>
-      </div>
-      <div id="cmpResult" style="margin-top:12px"></div>
-      <button type="button" class="back-btn" data-back style="width:100%;margin-top:10px">⬅ 最初の画面に戻る</button>
-    </div>
-  </section>
 </div>
 
 <div id="lotiBubbleFloat">タップしてね♡ ロティが応援するよ！</div>
@@ -262,85 +249,99 @@ function emptyDay(){ const o={date:'',sections:{}}; MEALS.forEach(m=> o.sections
 function getDay(n){ if(!daysData[n]) daysData[n]=emptyDay(); const d=daysData[n]; MEALS.forEach(m=>{ if(!d.sections[m.id]) d.sections[m.id]={time:m.time, items:[{food:'',color:''}]}; }); return d; }
 function dayCounts(n){ const d=getDay(n); const c={green:0,blue:0,pink:0,total:0}; MEALS.forEach(m=> d.sections[m.id].items.forEach(it=>{ if(it.food&&it.food.trim()){ const col=classify(it.food); c[col]++; c.total++; } })); return c; }
 
-/* ===== 画面切替 ===== */
-let currentDay=1;
-function show(view){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); document.getElementById(view).classList.add('on'); window.scrollTo(0,0); }
-document.querySelectorAll('[data-back]').forEach(b=> b.addEventListener('click', ()=>{ saveAll(); refreshHome(); show('viewHome'); }));
 
 /* ===== ホーム：日ボタン ===== */
 function refreshHome(){
   const wrap=document.getElementById('dayBtns'); wrap.innerHTML='';
   for(let n=1;n<=6;n++){ const c=dayCounts(n); const b=document.createElement('button'); b.type='button'; b.className='day-btn b'+n;
     b.innerHTML='<span class="dnum">'+n+'日目</span><span class="dstat">'+(c.total>0? '✓ '+c.total+'品 書けたよ' : 'まだ白紙だよ')+'</span>';
-    b.addEventListener('click', ()=> openDay(n)); wrap.appendChild(b); }
+    b.addEventListener('click', ()=>{ const t=document.getElementById('dayBlock'+n); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); }); wrap.appendChild(b); }
   updateTitle(); updateDiffLine();
 }
 function updateTitle(){ const el=document.querySelector('[data-save="name"]'); const name=el?el.value.trim():''; document.getElementById('titleName').textContent=name?name+'さん':'わたし'; document.title=(name?name+'さんの':'')+'3日間 食事記録表｜ロティが応援'; }
 function fmtDiff(a,b,unit){ const x=parseFloat(a), y=parseFloat(b); if(isNaN(x)||isNaN(y)) return null; const d=Math.round((y-x)*10)/10; return (d>0?'+':'')+d+unit; }
 function updateDiffLine(){ const g=k=>{ const el=document.querySelector('[data-save="'+k+'"]'); return el?el.value:''; }; const w=fmtDiff(g('wA'),g('wB'),'kg'), f=fmtDiff(g('fA'),g('fB'),'%'); document.getElementById('diffLine').textContent=(w||f)?('6日間の変化：体重 '+(w||'―')+' ／ 体脂肪 '+(f||'―')):''; }
 
-/* ===== 日画面 ===== */
-function itemEl(data){
+/* ===== 全日インライン表示 ===== */
+function itemEl(data, dayNum){
   const div=document.createElement('div'); div.className='item';
   const inp=document.createElement('input'); inp.type='text'; inp.className='food'+(data.color?' c-'+data.color:''); inp.placeholder='食べたもの（1品ずつ）'; inp.value=data.food||'';
-  inp.addEventListener('input', ()=>{ readDayScreen(); saveAll(false); });
+  inp.addEventListener('input', ()=>{ readAllDays(); saveAll(false); });
   const del=document.createElement('button'); del.type='button'; del.className='del'; del.textContent='×'; del.setAttribute('aria-label','この品を消す');
-  del.addEventListener('click', ()=>{ div.remove(); readDayScreen(); saveAll(); });
+  del.addEventListener('click', ()=>{ div.remove(); readAllDays(); saveAll(); });
   div.appendChild(inp); div.appendChild(del); return div;
 }
-function openDay(n){
-  currentDay=n; const d=getDay(n);
-  document.getElementById('dayTitle').textContent=n+'日目';
-  document.getElementById('dayDate').value=d.date||'';
-  const box=document.getElementById('mealSecs'); box.innerHTML='';
-  MEALS.forEach(m=>{
-    const sec=document.createElement('div'); sec.className='meal-sec '+m.cls; sec.dataset.meal=m.id;
-    const head=document.createElement('div'); head.className='meal-head';
-    head.innerHTML='<span class="meal-name">'+m.name+'</span>';
-    const sel=document.createElement('select'); sel.className='time';
-    TIMES.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; if(t===d.sections[m.id].time) o.selected=true; sel.appendChild(o); });
-    sel.addEventListener('change', ()=>{ readDayScreen(); saveAll(false); });
-    const hint=document.createElement('span'); hint.className='hint'; hint.textContent='時間は変えられるよ';
-    head.appendChild(sel); head.appendChild(hint); sec.appendChild(head);
-    const items=document.createElement('div'); items.className='items';
-    d.sections[m.id].items.forEach(it=> items.appendChild(itemEl(it)));
-    sec.appendChild(items);
-    const add=document.createElement('button'); add.type='button'; add.className='add-item'; add.textContent='＋ 品を追加する';
-    add.addEventListener('click', ()=>{ if(items.children.length>=10){ toast('1回は10品までだよ♡'); return; } const e=itemEl({food:'',color:''}); items.appendChild(e); e.querySelector('input').focus(); });
-    sec.appendChild(add); box.appendChild(sec);
-  });
-  renderDayBar(); show('viewDay');
+function buildAllDays(){
+  const box=document.getElementById('allDays'); box.innerHTML='';
+  const colors=['#ff6fa5','#ff9435','#37b24d','#3b82d6','#9775fa','#e64980'];
+  for(let n=1;n<=6;n++){
+    const d=getDay(n);
+    const block=document.createElement('div'); block.className='day-block'; block.id='dayBlock'+n; block.dataset.day=n;
+    const head=document.createElement('div'); head.className='day-head';
+    head.innerHTML='<span class="dt" style="color:'+colors[n-1]+'">'+n+'日目</span>';
+    const date=document.createElement('input'); date.type='date'; date.className='day-date'; date.value=d.date||'';
+    date.addEventListener('change', ()=>{ readAllDays(); saveAll(false); });
+    head.appendChild(date); block.appendChild(head);
+    MEALS.forEach(m=>{
+      const sec=document.createElement('div'); sec.className='meal-sec '+m.cls; sec.dataset.meal=m.id;
+      const hd=document.createElement('div'); hd.className='meal-head';
+      hd.innerHTML='<span class="meal-name">'+m.name+'</span>';
+      const sel=document.createElement('select'); sel.className='time';
+      TIMES.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; if(t===d.sections[m.id].time) o.selected=true; sel.appendChild(o); });
+      sel.addEventListener('change', ()=>{ readAllDays(); saveAll(false); });
+      const hint=document.createElement('span'); hint.className='hint'; hint.textContent='時間は変えられるよ';
+      hd.appendChild(sel); hd.appendChild(hint); sec.appendChild(hd);
+      const items=document.createElement('div'); items.className='items';
+      d.sections[m.id].items.forEach(it=> items.appendChild(itemEl(it, n)));
+      sec.appendChild(items);
+      const add=document.createElement('button'); add.type='button'; add.className='add-item'; add.textContent='＋ 品を追加する';
+      add.addEventListener('click', ()=>{ if(items.children.length>=10){ toast('1回は10品までだよ♡'); return; } const e=itemEl({food:'',color:''}, n); items.appendChild(e); e.querySelector('input').focus(); });
+      sec.appendChild(add); block.appendChild(sec);
+    });
+    const judge=document.createElement('button'); judge.type='button'; judge.className='btn-judge'; judge.textContent='🍽 '+n+'日目の食事判定ボタン（色分けする）';
+    judge.addEventListener('click', ()=> judgeDay(n));
+    block.appendChild(judge);
+    const barCard=document.createElement('div'); barCard.className='pop-card'; barCard.style.marginTop='10px';
+    barCard.innerHTML='<div class="bar-block" id="dayBar'+n+'"></div>';
+    block.appendChild(barCard);
+    box.appendChild(block);
+    renderDayBar(n);
+  }
 }
-function readDayScreen(){
-  const d=getDay(currentDay);
-  d.date=document.getElementById('dayDate').value;
-  document.querySelectorAll('#mealSecs .meal-sec').forEach(sec=>{
-    const mid=sec.dataset.meal; const items=[];
-    sec.querySelectorAll('input.food').forEach(inp=>{ let color=''; ['green','blue','pink'].forEach(c=>{ if(inp.classList.contains('c-'+c)) color=c; }); items.push({food:inp.value, color:color}); });
-    d.sections[mid]={time:sec.querySelector('select.time').value, items:items};
+function readAllDays(){
+  document.querySelectorAll('.day-block').forEach(block=>{
+    const n=parseInt(block.dataset.day); const d=getDay(n);
+    const dateEl=block.querySelector('.day-date'); d.date=dateEl?dateEl.value:'';
+    block.querySelectorAll('.meal-sec').forEach(sec=>{
+      const mid=sec.dataset.meal; const items=[];
+      sec.querySelectorAll('input.food').forEach(inp=>{ let color=''; ['green','blue','pink'].forEach(c=>{ if(inp.classList.contains('c-'+c)) color=c; }); items.push({food:inp.value, color:color}); });
+      d.sections[mid]={time:sec.querySelector('select.time').value, items:items};
+    });
   });
-  return d;
 }
-document.getElementById('dayDate').addEventListener('change', ()=>{ readDayScreen(); saveAll(false); });
 function barHTML(label, c){
   if(c.total===0) return '<div class="bar-title">'+label+'</div><div class="cute-bar"></div><div class="bar-counts">まだ書かれてないよ</div>';
   const g=Math.round(c.green/c.total*100), b=Math.round(c.blue/c.total*100), p=Math.max(0,100-g-b);
   return '<div class="bar-title">'+label+'</div><div class="cute-bar"><div class="seg-g" style="width:'+g+'%"></div><div class="seg-b" style="width:'+b+'%"></div><div class="seg-p" style="width:'+p+'%"></div></div>'
     +'<div class="bar-counts"><span style="color:#37b24d">●</span>野菜・きのこ '+c.green+'品　<span style="color:#3b82d6">●</span>たんぱく質 '+c.blue+'品　<span style="color:#ff6fa5">●</span>その他 '+c.pink+'品</div>';
 }
-function renderDayBar(){ const c=dayCounts(currentDay); document.getElementById('dayBarBlock').innerHTML=barHTML(currentDay+'日目のバランス', c); }
-document.getElementById('btnJudge').addEventListener('click', ()=>{
-  readDayScreen();
-  document.querySelectorAll('#mealSecs input.food').forEach(inp=>{ const c=classify(inp.value); inp.classList.remove('c-green','c-blue','c-pink'); if(c) inp.classList.add('c-'+c); });
-  readDayScreen(); saveAll(false); renderDayBar();
-  const c=dayCounts(currentDay);
-  if(c.total===0){ toast('まだ食べたものが書かれてないよ'); say('surprise'); }
-  else{ toast('色分けしたよ♡'); say(Math.random()<0.5?'wakuwaku':'smile'); sparkles(); }
-});
+function renderDayBar(n){ const el=document.getElementById('dayBar'+n); if(el) el.innerHTML=barHTML(n+'日目のバランス', dayCounts(n)); }
+function judgeDay(n){
+  readAllDays();
+  const block=document.getElementById('dayBlock'+n);
+  block.querySelectorAll('input.food').forEach(inp=>{ const c=classify(inp.value); inp.classList.remove('c-green','c-blue','c-pink'); if(c) inp.classList.add('c-'+c); });
+  readAllDays(); saveAll(false); renderDayBar(n); renderCompare(); refreshDayButtons();
+  const c=dayCounts(n);
+  if(c.total===0){ toast(n+'日目はまだ書かれてないよ'); say('surprise'); }
+  else{ toast(n+'日目を色分けしたよ♡'); say(Math.random()<0.5?'wakuwaku':'smile'); sparkles(); }
+}
+function refreshDayButtons(){
+  document.querySelectorAll('#dayBtns .day-btn').forEach((b,i)=>{ const c=dayCounts(i+1); const s=b.querySelector('.dstat'); if(s) s.textContent=(c.total>0? '✓ '+c.total+'品 書けたよ' : 'まだ白紙だよ'); });
+}
 
 /* ===== 比較画面 ===== */
 (function(){ const a=document.getElementById('cmpA'), b=document.getElementById('cmpB'); for(let n=1;n<=6;n++){ a.add(new Option(n+'日目', n)); b.add(new Option(n+'日目', n)); } a.value='1'; b.value='4'; a.addEventListener('change', renderCompare); b.addEventListener('change', renderCompare); })();
-document.getElementById('btnGoCompare').addEventListener('click', ()=>{ saveAll(false); renderCompare(); show('viewCompare'); });
+document.getElementById('btnGoCompare').addEventListener('click', ()=>{ readAllDays(); saveAll(false); renderCompare(); document.getElementById('compareCard').scrollIntoView({behavior:'smooth', block:'start'}); });
 function diffChip(label, from, to, goodWhenUp){
   const d=to-from; if(d===0) return '<span class="chip n">'+label+' かわらず '+to+'品</span>';
   const good = goodWhenUp ? d>0 : d<0;
@@ -367,7 +368,7 @@ let toastTimer=null;
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1500); }
 let saveTimer=null;
 function saveAll(notify=true){
-  if(document.getElementById('viewDay').classList.contains('on')) readDayScreen();
+  readAllDays();
   const data={}; document.querySelectorAll('[data-save]').forEach(el=>{ data[el.dataset.save]=el.value; });
   try{ localStorage.setItem(KEY, JSON.stringify(data)); localStorage.setItem(DKEY, JSON.stringify(daysData)); }catch(e){}
   updateTitle(); updateDiffLine();
@@ -377,6 +378,8 @@ function saveAll(notify=true){
   let data={}; try{ data=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
   document.querySelectorAll('[data-save]').forEach(el=>{ if(data[el.dataset.save]!==undefined) el.value=data[el.dataset.save]; el.addEventListener('input', ()=>saveAll(false)); });
   refreshHome();
+  buildAllDays();
+  renderCompare();
 })();
 document.getElementById('btnPrint').addEventListener('click', ()=>window.print());
 let resetArmed=false, resetTimer=null;
