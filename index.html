@@ -15,7 +15,8 @@ body.theme-mar{background:linear-gradient(180deg,#ffe3ef 0%,#eafff1 55%,#fffbe8 
 #particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .particle{position:absolute;top:-40px;animation:fall linear infinite;opacity:.85}
 @keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
-.wrap{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:14px 12px 44px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 12px 44px}
+.narrow{max-width:580px;margin-left:auto;margin-right:auto}
 .theme-tabs{display:flex;gap:8px;justify-content:center;margin:4px 0 12px}
 .theme-tabs button{border:2px solid #fff;background:#ffffffb8;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px #00000014;font-family:inherit}
 .theme-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -99,6 +100,18 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
 @keyframes spark{to{transform:translateY(-46px) scale(1.4);opacity:0}}
 .flash{animation:flashbg .7s ease}
 @keyframes flashbg{0%{background:#fff3b0}100%{}}
+
+.days-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 10px}
+.days-grid{display:grid;grid-template-columns:repeat(3,minmax(295px,1fr));gap:12px;min-width:920px;align-items:start}
+.pair-chip{text-align:center;font-weight:800;font-size:16px;color:#fff;background:var(--accent);border-radius:999px;padding:8px 6px;box-shadow:0 4px 12px #ff6fa555}
+.pair-chip.blue{background:#3b82d6}
+.arrow-cell{text-align:center;font-size:34px;color:var(--accent);line-height:1.1;padding:2px 0}
+.arrow-cell small{display:block;font-size:12px;font-weight:800;color:#e64980}
+.days-grid .day{margin-top:0}
+.grid-hint{text-align:center;font-size:13px;font-weight:700;color:#a14d68;margin:14px 0 6px}
+.wide{max-width:1180px;margin:0 auto;padding:0 10px}
+.center-col{max-width:580px;margin:0 auto}
+@media print{.days-scroll{overflow:visible}.days-grid{min-width:0}}
 @media print{.theme-tabs,.actions,.tap-hint,.add-item,.item .del,.saved-toast,#particles,.btn-color{display:none !important}body{background:#fff !important}.card,.hero{box-shadow:none;border:1.5px solid #ffd3e4}}
 </style>
 </head>
@@ -106,13 +119,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
 <div id="particles"></div>
 <div class="wrap">
 
-  <div class="theme-tabs" role="tablist" aria-label="背景テーマ">
+  <div class="theme-tabs narrow" role="tablist" aria-label="背景テーマ">
     <button type="button" data-theme="jan">🎍 1月</button>
     <button type="button" data-theme="feb">💝 2月</button>
     <button type="button" data-theme="mar">🌸 3月</button>
   </div>
 
-  <section class="hero">
+  <section class="hero narrow">
     <h1><span id="titleName">わたし</span>の<br>3日間 食事記録表 ♡</h1>
     <p class="sub">書くだけで、自分の食事が見えてくるよ<br>案内役はロティだよ♡</p>
     <div class="loti-stage">
@@ -124,7 +137,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     <p class="tap-hint">👆 ロティをタップすると表情が変わるよ。見てるとダイエットの動きもするよ（たまにレアな大ジャンプも…！）</p>
   </section>
 
-  <section class="card">
+  <section class="card narrow">
     <h2>✏️ わたしのこと</h2>
     <label class="flabel" for="fName">名前（書くと、この表があなたの記録表になるよ）</label>
     <input type="text" id="fName" data-save="name" placeholder="ロティ">
@@ -136,7 +149,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     <input type="date" id="fStart" data-save="start">
   </section>
 
-  <section class="card">
+  <section class="card narrow">
     <h2>📏 スタートの記録 <span class="mini">1日目のはじめに測ってね</span></h2>
     <div class="measure-grid">
       <div class="measure-box">
@@ -150,7 +163,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     </div>
   </section>
 
-  <section class="card">
+  <section class="card narrow">
     <h2>🎨 色つけはロティにおまかせ <span class="mini">書いたあと、ボタンを押すだけ！</span></h2>
     <div class="legend">
       <div class="row"><span class="dot g"></span> 緑のアンダーライン ＝ 野菜・きのこ</div>
@@ -162,9 +175,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     <p class="note" style="text-align:left;margin:8px 0 0">1日は朝6時から翌朝5時まで。1日に6回まで食事が書けて、時間は自由に変えられるよ。1回の食事で10品まで書けるよ♡ 夜中に食べたものも正直に書いてOK！</p>
   </section>
 
-  <div id="pairs"></div>
+  <p class="grid-hint">📱 スマホは横向きにすると、この形のまま見られるよ（縦向きでは横にスクロールできるよ）</p><div class="days-scroll"><div class="days-grid" id="daysGrid"></div></div>
 
-  <section class="card">
+  <section class="card narrow">
     <h2>📏 6日目おわりの記録 <span class="mini">最後に測って比べてみよう</span></h2>
     <div class="measure-grid">
       <div class="measure-box">
@@ -184,11 +197,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     <textarea id="fMemo" data-save="memo" placeholder="例：夜の間食が減った！野菜を先に食べるようになった"></textarea>
   </section>
 
-  <div class="actions">
+  <div class="actions narrow">
     <button type="button" class="btn-print" id="btnPrint">🖨 印刷・PDFにする</button>
     <button type="button" class="btn-reset" id="btnReset">全部消して最初から</button>
   </div>
-  <p class="note">入力した内容は、このスマホの中にだけ自動で保存されます（他の人には送られません）。<br>iPhoneでもAndroidでも、このページを開くだけで使えます♡</p>
+  <p class="note narrow">入力した内容は、このスマホの中にだけ自動で保存されます（他の人には送られません）。<br>iPhoneでもAndroidでも、このページを開くだけで使えます♡</p>
 </div>
 <div class="saved-toast" id="toast">保存したよ♡</div>
 
@@ -273,19 +286,16 @@ function dayEl(dayNum, after){
   occs.forEach((o,i)=> d.appendChild(occasionEl(dayNum, i, o)));
   return d;
 }
-(function buildPairs(){
-  const wrap=document.getElementById('pairs');
-  [[1,4],[2,5],[3,6]].forEach((pair,idx)=>{
-    const sec=document.createElement('section'); sec.className='pair';
-    const head=document.createElement('div'); head.className='pair-head';
-    head.innerHTML='くらべてみよう ' + ['①','②','③'][idx] + '：' + pair[0] + '日目 → ' + pair[1] + '日目' + '<small>上＝最初の3日間 ／ 下＝次の3日間。縦に並べたから見比べやすいよ</small>';
-    sec.appendChild(head);
-    sec.appendChild(dayEl(pair[0], false));
-    const vs=document.createElement('div'); vs.className='vs'; vs.innerHTML='⬇<small>どう変わったかな？</small>';
-    sec.appendChild(vs);
-    sec.appendChild(dayEl(pair[1], true));
-    wrap.appendChild(sec);
+(function buildGrid(){
+  const grid=document.getElementById('daysGrid');
+  [['①',1,4],['②',2,5],['③',3,6]].forEach(([num,a,b],i)=>{
+    const chip=document.createElement('div'); chip.className='pair-chip'+(i===1?' blue':'');
+    chip.textContent='くらべ'+num+'：'+a+'日目 → '+b+'日目';
+    grid.appendChild(chip);
   });
+  [1,2,3].forEach(n=> grid.appendChild(dayEl(n,false)));
+  [1,2,3].forEach(()=>{ const c=document.createElement('div'); c.className='arrow-cell'; c.innerHTML='⬇<small>どう変わったかな？</small>'; grid.appendChild(c); });
+  [4,5,6].forEach(n=> grid.appendChild(dayEl(n,true)));
 })();
 
 /* ===== 自動色つけ ===== */
