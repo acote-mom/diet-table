@@ -2,12 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>3日間 食事記録表｜ロティが応援</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--accent:#ff6fa5;--accent2:#ff9ec4;--ink:#5b3a44;--green:#37b24d;--blue:#3b82d6;--pink:#ff6fa5;--mint:#5fd68b;--sky:#57b8e8;--sun:#ffb340}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;touch-action:manipulation}
 body{
   font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:var(--ink);min-height:100vh;
   background:
@@ -244,14 +244,17 @@ function playMotion(cls,dur){ ['tapped','squat','step','stretch','rare'].forEach
 /* tap = 表情 / drag = 移動（ギャラリーと同じ方式） */
 (function(){
   let sx=0, sy=0, moved=false, dragging=false;
-  lotiFloat.addEventListener('pointerdown', e=>{ dragging=true; moved=false; sx=e.clientX; sy=e.clientY; lotiFloat.setPointerCapture(e.pointerId); });
+  lotiFloat.addEventListener('pointerdown', e=>{ e.preventDefault(); dragging=true; moved=false; sx=e.clientX; sy=e.clientY; try{ lotiFloat.setPointerCapture(e.pointerId); }catch(_){} });
   lotiFloat.addEventListener('pointermove', e=>{ if(!dragging) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>8) moved=true; if(moved){ const r=lotiFloat.getBoundingClientRect(); lotiFloat.style.left=Math.min(window.innerWidth-90, Math.max(0, r.left+dx))+'px'; lotiFloat.style.top=Math.min(window.innerHeight-110, Math.max(0, r.top+dy))+'px'; lotiFloat.style.right='auto'; lotiFloat.style.bottom='auto'; sx=e.clientX; sy=e.clientY; } });
-  lotiFloat.addEventListener('pointerup', ()=>{ dragging=false; if(!moved){ tapCount++; playMotion('tapped',580); let face; if(tapCount%9===0) face='angry'; else { do{ face=FACES[Math.floor(Math.random()*FACES.length)]; }while(face===lastFace||face==='angry'); } say(face); sparkles(); } });
+  lotiFloat.addEventListener('pointerup', e=>{ e.preventDefault(); dragging=false; if(!moved){ tapCount++; playMotion('tapped',580); let face; if(tapCount%9===0) face='angry'; else { do{ face=FACES[Math.floor(Math.random()*FACES.length)]; }while(face===lastFace||face==='angry'); } say(face); sparkles(); } });
 })();
 setInterval(()=>{ if(document.hidden) return; const r=Math.random();
   if(r<0.13){ playMotion('rare',1750); bubbleF.textContent="ぱたぱた〜！レアなロティだよ♡ ラッキー！"; sparkles(); }
   else if(r<0.6){ const m=DIET_MOVES[Math.floor(Math.random()*DIET_MOVES.length)]; playMotion(m.cls,1650); if(Math.random()<0.6) bubbleF.textContent=m.line; }
 }, 11000);
+
+document.addEventListener('gesturestart', e=>e.preventDefault());
+lotiFloat.addEventListener('dblclick', e=>e.preventDefault());
 /* 背景の浮かぶ形 */
 (function(){ const box=document.getElementById('floatShapes'); const chars=['♡','⭐','✿','♡','✧']; const colors=['#ff9ec4','#ffb340','#5fd68b','#57b8e8','#b197fc']; for(let i=0;i<14;i++){ const s=document.createElement('span'); s.className='fshape'; s.textContent=chars[i%chars.length]; s.style.color=colors[i%colors.length]; s.style.left=Math.random()*96+'%'; s.style.top=Math.random()*96+'%'; s.style.fontSize=(14+Math.random()*18)+'px'; s.style.animationDuration=(3.5+Math.random()*3)+'s'; box.appendChild(s); } })();
 
