@@ -111,6 +111,17 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
 .grid-hint{text-align:center;font-size:13px;font-weight:700;color:#a14d68;margin:14px 0 6px}
 .wide{max-width:1180px;margin:0 auto;padding:0 10px}
 .center-col{max-width:580px;margin:0 auto}
+
+.goal-box{grid-column:1/-1;background:#fff7fa;border:3px solid var(--accent2);border-radius:20px;padding:14px 16px}
+.goal-box .g-title{font-size:19px;font-weight:800;color:#e64980;margin-bottom:8px}
+.goal-box .g-row{display:flex;gap:12px;flex-wrap:wrap}
+.goal-box .g-field{flex:1;min-width:200px}
+.goal-box label{font-size:13px;font-weight:800;color:#a14d68;display:block;margin-bottom:4px}
+.goal-box .g-weight{display:flex;align-items:center;gap:6px}
+.goal-box .g-weight input{width:110px;font-size:19px;font-weight:800;text-align:center}
+.result-row{display:flex;justify-content:flex-end;align-items:stretch;gap:10px;margin-top:14px;flex-wrap:wrap}
+.result-row .r-label{align-self:center;font-weight:800;color:#e64980;font-size:16px}
+.result-arrow{align-self:center;font-size:28px;color:var(--accent);font-weight:800}
 @media print{.days-scroll{overflow:visible}.days-grid{min-width:0}}
 @media print{.theme-tabs,.actions,.tap-hint,.add-item,.item .del,.saved-toast,#particles,.btn-color{display:none !important}body{background:#fff !important}.card,.hero{box-shadow:none;border:1.5px solid #ffd3e4}}
 </style>
@@ -143,8 +154,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     <input type="text" id="fName" data-save="name" placeholder="ロティ">
     <label class="flabel" for="fWhy">どうして痩せたいの？</label>
     <textarea id="fWhy" data-save="why" placeholder="例：もう一度、自分に自信を持ちたいから"></textarea>
-    <label class="flabel" for="fDream">痩せたら何をしたい？</label>
-    <textarea id="fDream" data-save="dream" placeholder="例：着たい服を自由に選びたい！"></textarea>
     <label class="flabel" for="fStart">スタート日</label>
     <input type="date" id="fStart" data-save="start">
   </section>
@@ -175,20 +184,37 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
     <p class="note" style="text-align:left;margin:8px 0 0">1日は朝6時から翌朝5時まで。1日に6回まで食事が書けて、時間は自由に変えられるよ。1回の食事で10品まで書けるよ♡ 夜中に食べたものも正直に書いてOK！</p>
   </section>
 
-  <p class="grid-hint">📱 スマホは横向きにすると、この形のまま見られるよ（縦向きでは横にスクロールできるよ）</p><div class="days-scroll"><div class="days-grid" id="daysGrid"></div></div>
-
-  <section class="card narrow">
-    <h2>📏 6日目おわりの記録 <span class="mini">最後に測って比べてみよう</span></h2>
-    <div class="measure-grid">
-      <div class="measure-box">
-        <div class="m-label">体重</div>
-        <div class="m-row"><input type="number" step="0.1" inputmode="decimal" data-save="wB" placeholder="00.0"><span class="unit">kg</span></div>
-      </div>
-      <div class="measure-box">
-        <div class="m-label">体脂肪</div>
-        <div class="m-row"><input type="number" step="0.1" inputmode="decimal" data-save="fB" placeholder="00.0"><span class="unit">%</span></div>
-      </div>
+  <p class="grid-hint">📱 スマホは横向きにすると、この形のまま見られるよ（縦向きでは横にスクロールできるよ）</p><div class="days-scroll"><div class="days-grid" id="daysGrid">
+<div class="goal-box">
+  <div class="g-title">🎯 わたしの目標</div>
+  <div class="g-row">
+    <div class="g-field">
+      <label for="fGoalW">目標の体重</label>
+      <div class="g-weight"><input type="number" step="0.1" inputmode="decimal" id="fGoalW" data-save="goalW" placeholder="00.0"><span class="unit" style="font-weight:700;color:#a14d68">kg になる！</span></div>
     </div>
+    <div class="g-field">
+      <label for="fDream">達成したらやりたいこと</label>
+      <input type="text" id="fDream" data-save="dream" placeholder="例：着たい服を自由に選びたい！">
+    </div>
+  </div>
+</div>
+</div></div>
+
+  <div class="result-row">
+  <span class="r-label">📏 6日目の結果</span>
+  <div class="measure-box" style="flex:none;width:170px">
+    <div class="m-label">体重</div>
+    <div class="m-row"><input type="number" step="0.1" inputmode="decimal" data-save="wB" placeholder="00.0"><span class="unit">kg</span></div>
+  </div>
+  <span class="result-arrow">→</span>
+  <div class="measure-box" style="flex:none;width:170px">
+    <div class="m-label">体脂肪</div>
+    <div class="m-row"><input type="number" step="0.1" inputmode="decimal" data-save="fB" placeholder="00.0"><span class="unit">%</span></div>
+  </div>
+</div>
+
+<section class="card narrow">
+    <h2>💖 6日間の変化 <span class="mini">右下の結果を書くと、変化がここに出るよ</span></h2>
     <div class="diff-grid">
       <div class="diff-box"><div class="lab">体重の変化</div><div class="val" id="diffW">―</div></div>
       <div class="diff-box"><div class="lab">体脂肪の変化</div><div class="val" id="diffF">―</div></div>
