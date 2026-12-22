@@ -86,9 +86,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-
 .bar-title{font-size:14px;font-weight:800;margin-bottom:5px}
 .cute-bar{display:flex;height:26px;border-radius:999px;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 8px #0002;background:#f1e4ea}
 .cute-bar>div{height:100%;transition:width .8s cubic-bezier(.2,.9,.3,1.2);position:relative}
-.cute-bar .seg-g{background:repeating-linear-gradient(45deg,#37b24d 0 12px,#4cc963 12px 24px)}
-.cute-bar .seg-b{background:repeating-linear-gradient(45deg,#3b82d6 0 12px,#5b9be0 12px 24px)}
-.cute-bar .seg-p{background:repeating-linear-gradient(45deg,#ff6fa5 0 12px,#ff8fb8 12px 24px)}
+.cute-bar .seg-g{background-color:#4cc963;background-image:radial-gradient(#ffffffb3 3.2px, transparent 3.8px),radial-gradient(#ffffff80 2.2px, transparent 2.8px);background-size:18px 18px,26px 26px;background-position:0 0,9px 11px}
+.cute-bar .seg-b{background-color:#5b9be0;background-image:radial-gradient(#ffffffb3 3.2px, transparent 3.8px),radial-gradient(#ffffff80 2.2px, transparent 2.8px);background-size:18px 18px,26px 26px;background-position:0 0,9px 11px}
+.cute-bar .seg-p{background-color:#ff8fb8;background-image:radial-gradient(#ffffffb3 3.2px, transparent 3.8px),radial-gradient(#ffffff80 2.2px, transparent 2.8px);background-size:18px 18px,26px 26px;background-position:0 0,9px 11px}
 .bar-counts{font-size:13px;margin-top:5px;font-weight:700}
 .diff-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .chip{border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:800;color:#fff}
@@ -326,7 +326,7 @@ function barHTML(label, c){
   if(c.total===0) return '<div class="bar-title">'+label+'</div><div class="cute-bar"></div><div class="bar-counts">まだ書かれてないよ</div>';
   const g=Math.round(c.green/c.total*100), b=Math.round(c.blue/c.total*100), p=Math.max(0,100-g-b);
   return '<div class="bar-title">'+label+'</div><div class="cute-bar"><div class="seg-g" style="width:'+g+'%"></div><div class="seg-b" style="width:'+b+'%"></div><div class="seg-p" style="width:'+p+'%"></div></div>'
-    +'<div class="bar-counts">🟢野菜・きのこ '+c.green+'品　🔵たんぱく質 '+c.blue+'品　🩷その他 '+c.pink+'品</div>';
+    +'<div class="bar-counts"><span style="color:#37b24d">●</span>野菜・きのこ '+c.green+'品　<span style="color:#3b82d6">●</span>たんぱく質 '+c.blue+'品　<span style="color:#ff6fa5">●</span>その他 '+c.pink+'品</div>';
 }
 function renderDayBar(){ const c=dayCounts(currentDay); document.getElementById('dayBarBlock').innerHTML=barHTML(currentDay+'日目のバランス', c); }
 document.getElementById('btnJudge').addEventListener('click', ()=>{
@@ -358,7 +358,7 @@ function renderCompare(){
   else comment='ロティ「大きな変化はまだこれから。一緒に見ていこうね♡」';
   document.getElementById('cmpResult').innerHTML =
     barHTML(A+'日目', ca) + barHTML(B+'日目', cb)
-    + '<div class="diff-chips">' + diffChip('🟢野菜・きのこ', ca.green, cb.green, true) + diffChip('🔵たんぱく質', ca.blue, cb.blue, true) + diffChip('🩷その他', ca.pink, cb.pink, false) + '</div>'
+    + '<div class="diff-chips">' + diffChip('● 野菜・きのこ', ca.green, cb.green, true) + diffChip('● たんぱく質', ca.blue, cb.blue, true) + diffChip('● その他', ca.pink, cb.pink, false) + '</div>'
     + '<div class="loti-comment">'+comment+'</div>';
 }
 
